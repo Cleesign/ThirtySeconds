@@ -1,0 +1,41 @@
+name: ThirtySeconds
+options:
+  bundleIdPrefix: com.thirtyseconds
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+targets:
+  ThirtySeconds:
+    type: application
+    platform: iOS
+    sources:
+      - path: ThirtySeconds
+        excludes:
+          - "Web"
+          - "Web/**"
+      # The game itself, copied into the app as a folder so its relative paths keep working.
+      - path: ThirtySeconds/Web
+        type: folder
+        buildPhase: resources
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: 30 Seconds
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.thirtyseconds.app
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    scheme: {}
